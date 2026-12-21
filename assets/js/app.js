@@ -77,6 +77,9 @@ View.home = function() {
     });
     $('#home-menu-service').addEventListener('click', () => Router.go('/messages'));
     $('#home-menu-help').addEventListener('click', () => toast('房主开房后分享房间码，朋友输入码即可加入', 'info', 3000));
+
+    const footerCard = document.querySelector('.footer-card');
+    if (footerCard) footerCard.addEventListener('click', () => { location.href = 'https://5200.iepose.cn'; });
 };
 
 function setHomeStats(games, totalAmount, winCount) {
