@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
+    <meta name="theme-color" content="#ff2d55" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <title>牌局记账</title>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='80' font-size='80'%3E%F0%9F%80%84%3C/text%3E%3C/svg%3E" />
+    <link rel="stylesheet" href="assets/css/style.css?v=20250727" />
+</head>
+<body>
+    <div id="app">
+        <div class="loading">加载中…</div>
+    </div>
+
+    <!-- 模板: 首页(个人中心风格) -->
+    <template id="tpl-home">
+        <div class="page page-home">
+            <div class="home-body">
+                <!-- 用户信息卡 -->
+                <div class="user-card">
+                    <div class="home-avatar" id="home-user-avatar">👨‍💼</div>
+                    <div class="user-info">
+                        <div class="user-name" id="home-user-name">此处输用户名</div>
+                        <button class="btn-edit" id="home-btn-edit">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
+                            编辑资料
+                        </button>
+                    </div>
+                </div>
+
+                <!-- 统计条 -->
+                <div class="stats-bar">
+                    <div class="stat-item"><div class="stat-value" id="home-stat-games">0</div><div class="stat-label">场次</div></div>
+                    <div class="stat-item"><div class="stat-value" id="home-stat-win">0</div><div class="stat-label">赢</div></div>
+                    <div class="stat-item"><div class="stat-value" id="home-stat-lose">0</div><div class="stat-label">输</div></div>
+                    <div class="stat-item"><div class="stat-value" id="home-stat-rate">0%</div><div class="stat-label">胜率</div></div>
+                </div>
+
+                <!-- 宫格菜单 -->
+                <div class="menu-grid">
+                    <div class="menu-card" id="home-menu-current">
+                        <span class="menu-badge" id="home-menu-badge">1</span>
+                        <div class="menu-icon">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+                        </div>
+                        <div class="menu-title">当前房间</div>
+                    </div>
+                    <div class="menu-card primary" id="home-menu-create">
+                        <div class="menu-icon">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/><line x1="12" y1="15" x2="12" y2="18"/><line x1="10" y1="17" x2="14" y2="17"/></svg>
+                        </div>
+                        <div class="menu-title">进入房间</div>
+                    </div>
+                    <div class="menu-card" id="home-menu-service">
+                        <div class="menu-icon">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 18v-6a9 9 0 0 1 18 0v6"/><path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3zM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z"/></svg>
+                        </div>
+                        <div class="menu-title">留言板</div>
+                    </div>
+                    <div class="menu-col">
+                        <div class="menu-card" id="home-menu-history">
+                            <div class="menu-icon">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+                            </div>
+                            <div class="menu-title">历史战绩</div>
+                        </div>
+                        <div class="menu-card" id="home-menu-help">
+                            <div class="menu-icon">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
+                            </div>
+                            <div class="menu-title">帮助中心</div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- 访问统计 -->
+            <div class="visit-bar">
+                已被用户访问 <span class="visit-count" id="visit-count">—</span> 次
+            </div>
+        </div>
+    </template>
+
+    <!-- 模板: 房间页 -->
+    <template id="tpl-room">
+        <div class="page page-room">
+            <header class="topbar">
+                <div class="topbar-center">
+                    <div class="room-code-display">
+                        <span class="room-code-label">房间</span>
+                        <span class="room-code-value" id="room-code-show">--</span>
+                    </div>
+                </div>
+                <button class="icon-btn" id="btn-menu">⋯</button>
+            </header>
+
+            <main class="room-main">
+                <!-- 玩家列表 / 实时分数 + 统计 -->
+                <section class="players-board" id="players-board">
+                </section>
+            </main>
+
+            <!-- 菜单弹层 -->
+            <div class="sheet-mask" id="menu-mask"></div>
+            <div class="sheet" id="menu-sheet">
+                <div class="sheet-handle"></div>
+                <div class="sheet-body" id="menu-body"></div>
+            </div>
+        </div>
+    </template>
+
+    <!-- 模板: 战绩排行 -->
+    <template id="tpl-stats">
+        <div class="tpl-modal">
+        <div class="modal-mask" id="stats-mask"></div>
+        <div class="modal modal-stats">
+            <div class="modal-header">
+                <h2>战绩排行</h2>
+                <button class="modal-close" id="stats-close">×</button>
+            </div>
+            <div class="modal-body" id="stats-body">
+                <!-- JS 渲染 -->
+            </div>
+        </div>
+        </div>
+    </template>
+
+    <!-- 模板: 历史记录 -->
+    <template id="tpl-history">
+        <div class="tpl-modal">
+        <div class="modal-mask" id="history-mask"></div>
+        <div class="modal modal-history">
+            <div class="modal-header">
+                <h2>历史记录</h2>
+                <button class="modal-close" id="history-close">×</button>
+            </div>
+            <div class="modal-body" id="history-body">
+                <!-- JS 渲染 -->
+            </div>
+        </div>
+        </div>
+    </template>
+
+    <!-- 模板: 创建/加入房间弹窗 -->
+    <template id="tpl-create">
+        <div class="tpl-modal">
+            <div class="modal-mask" id="cj-mask"></div>
+            <div class="modal modal-create">
+                <div class="modal-header">
+                    <h2>开始游戏</h2>
+                    <button class="modal-close" id="cj-close">×</button>
+                </div>
+                <div class="modal-body">
+                    <div class="cj-tabs">
+                        <button class="cj-tab active" data-cj="join">加入房间</button>
+                        <button class="cj-tab" data-cj="create">创建房间</button>
+                    </div>
+
+                    <!-- 加入 -->
+                    <div class="cj-pane active" data-cj-pane="join">
+                        <div class="form-row">
+                            <label>房间码</label>
+                            <input type="text" id="cj-room-code" maxlength="4" placeholder="4位房间号" autocapitalize="characters" style="text-transform:uppercase; letter-spacing:.15em; text-align:center; font-size:15px; font-weight:700; color:#ff2d55;" />
+                        </div>
+                        <div class="form-row">
+                            <label>你的昵称</label>
+                            <input type="text" id="cj-join-nick" maxlength="12" placeholder="你的名字" />
+                        </div>
+                        <div class="form-row">
+                            <label>头像</label>
+                            <div class="avatar-pick" id="cj-join-avatar">
+                                <span class="avatar-opt active" data-emoji="👨‍💼">👨‍💼</span>
+                                <span class="avatar-opt" data-emoji="👩‍💼">👩‍💼</span>
+                            </div>
+                        </div>
+                        <button class="btn btn-block cj-submit" id="cj-btn-join">加入</button>
+                    </div>
+
+                    <!-- 创建 -->
+                    <div class="cj-pane" data-cj-pane="create">
+                        <div class="form-row">
+                            <label>你的昵称</label>
+                            <input type="text" id="cj-owner-nick" maxlength="12" placeholder="你的名字" />
+                        </div>
+                        <div class="form-row">
+                            <label>头像</label>
+                            <div class="avatar-pick" id="cj-owner-avatar">
+                                <span class="avatar-opt active" data-emoji="👨‍💼">👨‍💼</span>
+                                <span class="avatar-opt" data-emoji="👩‍💼">👩‍💼</span>
+                            </div>
+                        </div>
+                        <button class="btn btn-block cj-submit" id="cj-btn-create">开房</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </template>
+
+    <!-- 模板: 编辑资料弹窗 -->
+    <template id="tpl-edit">
+        <div class="tpl-modal">
+            <div class="modal-mask" id="edit-mask"></div>
+            <div class="modal modal-edit">
+                <div class="modal-header">
+                    <h2>编辑资料</h2>
+                    <button class="modal-close" id="edit-close">×</button>
+                </div>
+                <div class="modal-body">
+                    <div class="form-row">
+                        <label>昵称</label>
+                        <input type="text" id="edit-nick" maxlength="12" placeholder="输入昵称" />
+                    </div>
+                    <div class="form-row">
+                        <label>头像</label>
+                        <div class="avatar-pick" id="edit-avatar-pick">
+                            <span class="avatar-opt active" data-emoji="👨‍💼">👨‍💼</span>
+                            <span class="avatar-opt" data-emoji="👩‍💼">👩‍💼</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button class="btn btn-secondary" id="edit-cancel">取消</button>
+                    <button class="btn btn-primary cj-submit" id="edit-save">保存</button>
+                </div>
+            </div>
+        </div>
+    </template>
+
+    <!-- 模板: 九宫格数字键盘 -->
+    <template id="tpl-numpad">
+        <div class="tpl-modal">
+        <div class="modal-mask" id="numpad-mask"></div>
+        <div class="modal modal-numpad">
+            <div class="modal-header">
+                <h2>转账 <span id="numpad-target-name"></span></h2>
+                <button class="modal-close" id="numpad-close">&times;</button>
+            </div>
+            <div class="modal-body numpad-body">
+                <!-- 金额显示 -->
+                <div class="numpad-display">
+                    <span class="numpad-amount" id="numpad-amount">0</span>
+                </div>
+                <div class="numpad-hint" id="numpad-hint"></div>
+
+                <!-- 九宫格键盘 -->
+                <div class="numpad-grid">
+                    <button class="numpad-key" data-key="1">1</button>
+                    <button class="numpad-key" data-key="2">2</button>
+                    <button class="numpad-key" data-key="3">3</button>
+                    <button class="numpad-key" data-key="4">4</button>
+                    <button class="numpad-key" data-key="5">5</button>
+                    <button class="numpad-key" data-key="6">6</button>
+                    <button class="numpad-key" data-key="7">7</button>
+                    <button class="numpad-key" data-key="8">8</button>
+                    <button class="numpad-key" data-key="9">9</button>
+                    <button class="numpad-key numpad-key-empty"></button>
+                    <button class="numpad-key" data-key="0">0</button>
+                    <button class="numpad-key numpad-key-del" data-key="del">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M21 4H8l-7 8 7 8h13a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2z"/>
+                            <line x1="18" y1="9" x2="12" y2="15"/>
+                            <line x1="12" y1="9" x2="18" y2="15"/>
+                        </svg>
+                    </button>
+                </div>
+
+                <!-- 操作按钮 -->
+                <div class="numpad-actions">
+                    <button class="btn btn-secondary" id="numpad-cancel">取消</button>
+                    <button class="btn btn-primary" id="numpad-confirm">确认转账</button>
+                </div>
+            </div>
+        </div>
+        </div>
+    </template>
+
+    <!-- 模板: 群转账 -->
+    <template id="tpl-group-transfer">
+        <div class="tpl-modal">
+        <div class="modal-mask" id="gt-mask"></div>
+        <div class="modal modal-group-transfer">
+            <div class="modal-header">
+                <h2>群转账</h2>
+                <button class="modal-close" id="gt-close">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="gt-hint">选择收款人并设置每人金额</div>
+
+                <!-- 快捷金额设置 -->
+                <div class="gt-amount-row">
+                    <label>每人金额(份)</label>
+                    <div class="gt-amount-input">
+                        <button class="gt-qty-btn" id="gt-qty-minus">-</button>
+                        <input type="number" id="gt-units" value="1" min="1" max="999" />
+                        <button class="gt-qty-btn" id="gt-qty-plus">+</button>
+                    </div>
+                    <span class="gt-amount-per" id="gt-amount-per">= 0 元</span>
+                </div>
+
+                <!-- 收款人列表 -->
+                <div class="gt-section-title">选择收款人</div>
+                <div class="gt-player-list" id="gt-player-list">
+                    <!-- JS 动态渲染 -->
+                </div>
+
+                <!-- 汇总 -->
+                <div class="gt-summary" id="gt-summary">
+                    <span>已选 <b id="gt-selected-count">0</b> 人</span>
+                    <span>合计 <b id="gt-total-amount">0</b> 元</span>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary" id="gt-cancel">取消</button>
+                <button class="btn btn-primary cj-submit" id="gt-confirm" disabled>确认转账</button>
+            </div>
+        </div>
+        </div>
+    </template>
+
+    <!-- 模板: 留言板 -->
+    <template id="tpl-messages">
+        <div class="page page-messages">
+            <div class="msg-topbar">
+                <button class="msg-back" id="msg-back">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="15 18 9 12 15 6"/></svg>
+                </button>
+                <span class="msg-title">留言反馈</span>
+            </div>
+
+            <!-- 留言表单 -->
+            <div class="msg-form">
+                <div class="msg-form-row">
+                    <input type="text" id="msg-nick" maxlength="20" placeholder="你的昵称" autocomplete="off" />
+                </div>
+                <div class="msg-form-row">
+                    <textarea id="msg-content" rows="5" maxlength="500" placeholder="想说点什么..."></textarea>
+                </div>
+                <div class="msg-form-actions">
+                    <span class="msg-char-count" id="msg-char-count">0/500</span>
+                    <button class="btn btn-primary" id="msg-submit">发表</button>
+                </div>
+            </div>
+
+            <!-- 留言列表 -->
+            <div class="msg-list" id="msg-list">
+                <div class="loading">加载中…</div>
+            </div>
+        </div>
+    </template>
+
+    <!-- Toast 容器 -->
+    <div id="toast-container"></div>
+
+    <script src="assets/js/lib/core.js?v=20250727"></script>
+    <script src="assets/js/lib/api.js?v=20250727"></script>
+    <script src="assets/js/lib/state.js?v=20250727"></script>
+    <script src="assets/js/lib/poll.js?v=20250727"></script>
+    <script src="assets/js/app.js?v=20250727"></script>
+</body>
+</html>

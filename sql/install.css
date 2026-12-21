@@ -1,0 +1,332 @@
+/* 牌局记账 - 安装向导样式 (仿 NN 项目风格) */
+
+* { -webkit-box-sizing: border-box; box-sizing: border-box; }
+
+body {
+    font-family: "Helvetica Neue", Helvetica, Arial, "PingFang SC", "Microsoft YaHei", sans-serif;
+    font-size: 14px;
+    line-height: 1.6;
+    color: #333;
+    background: #f1f6fd;
+    background: linear-gradient(135deg, #e0f3ea 0%, #f1f6fd 100%);
+    margin: 0;
+    padding: 20px 0;
+    min-height: 100vh;
+}
+
+.container {
+    max-width: 720px;
+    margin: 0 auto 16px;
+    padding: 0 16px;
+}
+
+a { color: #0e7a4d; text-decoration: none; }
+a:hover { text-decoration: underline; }
+
+h1, h2, h3 {
+    margin: 0;
+    font-weight: 500;
+    line-height: 1.3;
+    color: #1f2937;
+}
+h3 { font-size: 18px; margin-bottom: 12px; }
+
+p { margin: 0 0 12px; }
+.muted { color: #6b7280; font-size: 13px; }
+code { background: #f3f4f6; padding: 1px 6px; border-radius: 3px; font-size: 13px; color: #c8102e; }
+
+/* ===== Logo ===== */
+.logo {
+    text-align: center;
+    background: #fff;
+    border-radius: 12px;
+    padding: 24px 16px;
+    box-shadow: 0 2px 8px rgba(0,0,0,.04);
+}
+.logo h1 {
+    font-size: 56px;
+    margin: 0 0 8px;
+    line-height: 1;
+}
+.logo h2 {
+    font-size: 22px;
+    color: #0e7a4d;
+    font-weight: 600;
+}
+
+/* ===== Progressbar ===== */
+.progressbar {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    background: #fff;
+    border-radius: 12px;
+    padding: 16px 12px;
+    box-shadow: 0 2px 8px rgba(0,0,0,.04);
+    overflow: hidden;
+}
+.progressbar li {
+    text-align: center;
+    position: relative;
+    color: #9ca3af;
+    font-size: 12px;
+    transition: color .3s;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+.progressbar li .dot {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 28px; height: 28px;
+    border-radius: 50%;
+    background: #e5e7eb;
+    color: #9ca3af;
+    font-size: 13px;
+    font-weight: 700;
+    margin-bottom: 4px;
+    position: relative;
+    z-index: 1;
+}
+.progressbar li .label {
+    font-size: 12px;
+    line-height: 1.2;
+}
+/* 圆点之间的连接线 */
+.progressbar li:not(:last-child)::after {
+    content: '';
+    position: absolute;
+    top: 14px;
+    left: calc(50% + 14px);
+    width: calc(100% - 28px);
+    height: 2px;
+    background: #e5e7eb;
+    z-index: 0;
+}
+.progressbar li.active {
+    color: #0e7a4d;
+}
+.progressbar li.active .dot {
+    background: #0e7a4d;
+    color: #fff;
+}
+.progressbar li.active:not(:last-child)::after {
+    background: #0e7a4d;
+}
+
+/* ===== 主内容区 ===== */
+.welcome, .check, .setup, .creating, .finish {
+    background: #fff;
+    border-radius: 12px;
+    padding: 24px;
+    box-shadow: 0 2px 8px rgba(0,0,0,.04);
+}
+
+.feature-list, .check-list {
+    list-style: none;
+    padding: 0;
+    margin: 16px 0;
+}
+.feature-list li, .check-list li {
+    padding: 8px 0;
+    border-bottom: 1px dashed #f3f4f6;
+    font-size: 14px;
+}
+.feature-list li:last-child, .check-list li:last-child { border-bottom: none; }
+.check-list li { color: #0e7a4d; }
+
+/* ===== Alert ===== */
+.alert {
+    padding: 12px 16px;
+    border-radius: 8px;
+    margin: 12px 0;
+    font-size: 14px;
+    border-left: 4px solid;
+}
+.alert-success {
+    background: #f0fdf4;
+    border-left-color: #0e7a4d;
+    color: #166534;
+}
+.alert-danger {
+    background: #fef2f2;
+    border-left-color: #b91c1c;
+    color: #991b1b;
+}
+.alert-warning {
+    background: #fffbeb;
+    border-left-color: #f59e0b;
+    color: #92400e;
+}
+.alert .hint {
+    margin-top: 8px;
+    font-size: 13px;
+    color: #6b7280;
+}
+.alert .hint ol { padding-left: 20px; margin: 4px 0 0; }
+.alert pre {
+    background: rgba(0,0,0,.05);
+    padding: 6px 10px;
+    border-radius: 4px;
+    margin: 6px 0;
+    font-size: 13px;
+}
+
+/* ===== 检测项 ===== */
+.check-item {
+    display: flex;
+    align-items: center;
+    padding: 10px 12px;
+    border-radius: 8px;
+    margin: 6px 0;
+    background: #f9fafb;
+    border: 1px solid #f3f4f6;
+    transition: all .2s;
+}
+.check-item .icon {
+    width: 24px; height: 24px;
+    border-radius: 50%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    margin-right: 12px;
+    flex-shrink: 0;
+}
+.check-item .name { flex: 1; }
+.check-item .value { color: #6b7280; font-size: 13px; font-family: monospace; }
+.check-item.ok { background: #f0fdf4; border-color: #bbf7d0; }
+.check-item.ok .icon { background: #0e7a4d; color: #fff; }
+.check-item.err { background: #fef2f2; border-color: #fecaca; }
+.check-item.err .icon { background: #b91c1c; color: #fff; }
+.check-item.err .name { color: #991b1b; }
+
+/* ===== Form ===== */
+.form-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px 16px;
+    margin: 16px 0;
+}
+.form-group {
+    margin: 0;
+}
+.form-group label {
+    display: block;
+    margin-bottom: 4px;
+    font-size: 13px;
+    color: #4b5563;
+    font-weight: 500;
+}
+.form-control {
+    width: 100%;
+    padding: 10px 12px;
+    border: 1px solid #d1d5db;
+    border-radius: 6px;
+    font-size: 14px;
+    background: #fff;
+    transition: all .2s;
+    font-family: inherit;
+}
+.form-control:focus {
+    outline: none;
+    border-color: #0e7a4d;
+    box-shadow: 0 0 0 3px rgba(14,122,77,.1);
+}
+
+/* ===== Buttons ===== */
+.button {
+    text-align: right;
+    margin: 24px 0 0;
+    padding-top: 16px;
+    border-top: 1px solid #f3f4f6;
+    display: flex;
+    justify-content: space-between;
+    gap: 8px;
+}
+.button button, .button a {
+    padding: 10px 20px;
+    border-radius: 6px;
+    font-size: 14px;
+    font-weight: 500;
+    border: none;
+    cursor: pointer;
+    transition: all .15s;
+    font-family: inherit;
+    text-align: center;
+}
+.button-prev {
+    background: #fff;
+    color: #6b7280;
+    border: 1px solid #d1d5db !important;
+}
+.button-prev:hover { background: #f9fafb; color: #4b5563; }
+.button-next {
+    background: #0e7a4d;
+    color: #fff;
+}
+.button-next:hover { background: #0a5a3a; }
+.button-next:disabled {
+    background: #9ca3af;
+    cursor: not-allowed;
+}
+.button button:active, .button a:active {
+    transform: scale(.97);
+}
+
+/* ===== Finish ===== */
+.finish pre {
+    background: #1f2937;
+    color: #e5e7eb;
+    padding: 10px 14px;
+    border-radius: 6px;
+    margin: 8px 0;
+    font-size: 13px;
+    overflow-x: auto;
+}
+.next-steps {
+    margin-top: 16px;
+    padding: 12px 16px;
+    background: #f9fafb;
+    border-radius: 8px;
+    font-size: 13px;
+    color: #4b5563;
+}
+.next-steps summary {
+    cursor: pointer;
+    color: #0e7a4d;
+    font-weight: 500;
+}
+.next-steps ol {
+    padding-left: 20px;
+    margin: 8px 0 0;
+}
+.next-steps li { margin: 4px 0; }
+
+/* ===== Copyright ===== */
+.copyright {
+    text-align: center;
+    color: #9ca3af;
+    font-size: 12px;
+    padding: 16px 0 8px;
+}
+
+/* ===== 响应式 ===== */
+@media (max-width: 600px) {
+    body { padding: 12px 0; }
+    .container { padding: 0 10px; }
+    .logo { padding: 18px 12px; }
+    .logo h1 { font-size: 44px; }
+    .logo h2 { font-size: 18px; }
+    .progressbar { padding: 12px 6px; }
+    .progressbar li .label { font-size: 11px; }
+    .progressbar li .dot { width: 24px; height: 24px; font-size: 12px; }
+    .progressbar li:not(:last-child)::after { top: 12px; }
+    .welcome, .check, .setup, .creating, .finish { padding: 18px; }
+    .form-grid { grid-template-columns: 1fr; }
+    .button { flex-direction: column-reverse; }
+    .button button, .button a { width: 100%; }
+    .button-prev { order: 2; }
+}
